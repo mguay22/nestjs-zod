@@ -1,10 +1,9 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { randomUUID } from "crypto";
-import type { CreateUser, UpdateUser, User } from "@repo/schemas";
 
 @Injectable()
 export class UsersService {
-  private users: User[] = [
+  private users: any[] = [
     {
       id: randomUUID(),
       name: "Alice Johnson",
@@ -23,11 +22,11 @@ export class UsersService {
     },
   ];
 
-  findAll(): User[] {
+  findAll(): any[] {
     return this.users;
   }
 
-  findOne(id: string): User {
+  findOne(id: string): any {
     const user = this.users.find((u) => u.id === id);
     if (!user) {
       throw new NotFoundException(`User with id "${id}" not found`);
@@ -35,8 +34,8 @@ export class UsersService {
     return user;
   }
 
-  create(data: CreateUser): User {
-    const user: User = {
+  create(data: any): any {
+    const user: any = {
       id: randomUUID(),
       ...data,
       createdAt: new Date().toISOString(),
@@ -45,7 +44,7 @@ export class UsersService {
     return user;
   }
 
-  update(id: string, data: UpdateUser): User {
+  update(id: string, data: any): any {
     const index = this.users.findIndex((u) => u.id === id);
     if (index === -1) {
       throw new NotFoundException(`User with id "${id}" not found`);

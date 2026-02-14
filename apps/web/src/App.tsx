@@ -1,5 +1,4 @@
 import { useState, useEffect, type FormEvent } from "react";
-import type { CreateUser, UserResponse } from "@repo/schemas";
 import "./App.css";
 
 const API_URL = "http://localhost:3000";
@@ -7,12 +6,12 @@ const API_URL = "http://localhost:3000";
 const ROLES = ["admin", "user", "moderator"] as const;
 
 export function App() {
-  const [users, setUsers] = useState<UserResponse[]>([]);
+  const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
 
   const fetchUsers = async () => {
     const res = await fetch(`${API_URL}/users`);
-    const data: UserResponse[] = await res.json();
+    const data: any[] = await res.json();
     setUsers(data);
   };
 
@@ -25,11 +24,11 @@ export function App() {
     const formEl = e.currentTarget;
 
     const form = new FormData(formEl);
-    const body: CreateUser = {
+    const body: any = {
       name: form.get("name") as string,
       email: form.get("email") as string,
       age: Number(form.get("age")),
-      role: form.get("role") as CreateUser["role"],
+      role: form.get("role") as any["role"],
     };
 
     setLoading(true);
